@@ -1,0 +1,359 @@
+/* ============================================================
+   DESIGN TOKENS — change these to retheme the whole panel
+============================================================ */
+:root {
+    --bg-page:       #07090F;   /* near-black page background     */
+    --bg-card:       #0D1220;   /* card / panel surfaces           */
+    --bg-card-2:     #111826;   /* slightly lighter card variant   */
+    --border:        #1E2D45;   /* subtle border between elements  */
+    --accent:        #1A8FFF;   /* primary blue accent             */
+    --accent-dim:    #0F5FAA;   /* darker blue for shadows/glows   */
+    --accent-glow:   rgba(26,143,255,0.22);
+    --on-color:      #1A8FFF;   /* relay ON  state                 */
+    --off-color:     #1A2540;   /* relay OFF state                 */
+    --on-text:       #FFFFFF;
+    --off-text:      #4A6080;
+    --danger:        #FF4455;   /* disconnected / error            */
+    --success:       #22DD88;   /* connected / live                */
+    --text-primary:  #E8EDF5;
+    --text-secondary:#7A9AB8;
+    --text-data:     #1A8FFF;   /* live data value color           */
+    --font-ui:       'Rajdhani', sans-serif;
+    --font-data:     'DM Mono',  monospace;
+}
+
+/* ============================================================
+   GLOBAL RESET
+============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: var(--font-ui);
+    background: var(--bg-page);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 24px 16px 48px;
+
+    /* subtle grid lines on background for "tech board" feel */
+    background-image:
+        linear-gradient(rgba(26,143,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(26,143,255,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+/* ============================================================
+   MAIN CONTAINER
+============================================================ */
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+/* ============================================================
+   HEADER
+============================================================ */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* Logo / title block */
+.header-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Animated power icon */
+.logo-icon {
+    width: 36px;
+    height: 36px;
+    border: 2px solid var(--accent);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.logo-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: var(--accent);
+}
+
+h1 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--text-primary);
+}
+
+h1 span {
+    color: var(--accent);  /* "iSmart" in blue */
+}
+
+.subtitle {
+    font-size: 12px;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-family: var(--font-data);
+}
+
+/* Connection badge — top-right corner */
+#status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-data);
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 20px;
+    transition: color 0.4s;
+}
+
+/* Blinking dot indicator next to status text */
+#status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--danger);  /* starts red until connected */
+    transition: background 0.4s;
+}
+
+/* When connected: dot turns green and pulses */
+#status-dot.live {
+    background: var(--success);
+    animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.3; }
+}
+
+/* ============================================================
+   ENERGY STATS ROW
+============================================================ */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Blue left accent bar on each stat card */
+.stat-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 16px; bottom: 16px;
+    width: 3px;
+    background: var(--accent);
+    border-radius: 0 2px 2px 0;
+}
+
+.stat-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    font-family: var(--font-data);
+    margin-bottom: 6px;
+}
+
+.stat-value {
+    font-family: var(--font-data);
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--text-data);   /* bright blue data value */
+    line-height: 1;
+}
+
+.stat-unit {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-left: 4px;
+}
+
+/* Subtle shimmer animation on data values when they update */
+@keyframes data-flash {
+    0%   { color: #FFFFFF; }
+    100% { color: var(--text-data); }
+}
+
+.flash { animation: data-flash 0.4s ease-out; }
+
+/* ============================================================
+   SECTION HEADING
+============================================================ */
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.section-title {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    font-family: var(--font-data);
+}
+
+/* "ALL ON / ALL OFF" quick-control buttons */
+.quick-btns {
+    display: flex;
+    gap: 8px;
+}
+
+.quick-btn {
+    font-family: var(--font-data);
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 5px 12px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.quick-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* ============================================================
+   RELAY BUTTON GRID — 32 channels
+============================================================ */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+/* Each relay button */
+.relay-btn {
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    background: var(--off-color);
+    transition: background 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.1s;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 64px;
+    gap: 4px;
+}
+
+/* Channel number label inside button */
+.relay-btn .ch-num {
+    font-family: var(--font-data);
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--off-text);
+    transition: color 0.2s;
+}
+
+/* CH label text */
+.relay-btn .ch-label {
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--off-text);
+    transition: color 0.2s;
+    letter-spacing: 0.5px;
+}
+
+/* Small state indicator circle */
+.relay-btn .indicator {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--off-text);
+    transition: background 0.2s, box-shadow 0.2s;
+}
+
+/* ---- ON state ---- */
+.relay-btn.on {
+    background: var(--on-color);
+    border-color: var(--accent);
+    box-shadow: 0 0 14px var(--accent-glow), inset 0 0 8px rgba(255,255,255,0.05);
+}
+
+.relay-btn.on .ch-num   { color: rgba(255,255,255,0.7); }
+.relay-btn.on .ch-label { color: #FFFFFF; }
+.relay-btn.on .indicator {
+    background: #FFFFFF;
+    box-shadow: 0 0 6px #FFFFFF;
+}
+
+/* Press feedback */
+.relay-btn:active { transform: scale(0.95); }
+
+/* ============================================================
+   FOOTER
+============================================================ */
+footer {
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+}
+
+.footer-info {
+    font-family: var(--font-data);
+    font-size: 10px;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+}
+
+/* ON channel counter badge */
+#active-count {
+    font-family: var(--font-data);
+    font-size: 10px;
+    color: var(--accent);
+    background: rgba(26,143,255,0.1);
+    border: 1px solid rgba(26,143,255,0.25);
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+/* ============================================================
+   RESPONSIVE — stack stats vertically on small screens
+============================================================ */
+@media (max-width: 560px) {
+    .stats { grid-template-columns: 1fr; }
+    header { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .stat-value { font-size: 22px; }
+}

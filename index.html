@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iSmart DB Control Panel</title>
+
+    <!-- Google Font: Rajdhani (display) + DM Mono (data readouts) -->
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Our stylesheet — all visual styles live in here -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="container">
+
+    <!-- ============================================================
+         HEADER — title + live connection badge
+    ============================================================ -->
+    <header>
+        <div class="header-title">
+            <!-- Power / lightning bolt icon -->
+            <div class="logo-icon">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                </svg>
+            </div>
+
+            <div>
+                <h1><span>iSmart</span> Distribution Box</h1>
+                <p class="subtitle">32-Channel IoT Control Panel</p>
+            </div>
+        </div>
+
+        <!-- Connection status badge (updated by app.js) -->
+        <div id="status">
+            <span id="status-dot"></span>
+            <span id="status-text">Connecting…</span>
+        </div>
+    </header>
+
+
+    <!-- ============================================================
+         ENERGY STATS — Voltage, Current, Power
+         Values are updated in real-time by the MQTT message handler
+    ============================================================ -->
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-label">Voltage</div>
+            <div class="stat-value">
+                <span id="volt">0.0</span>
+                <span class="stat-unit">V</span>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Current</div>
+            <div class="stat-value">
+                <span id="curr">0.0</span>
+                <span class="stat-unit">A</span>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Power</div>
+            <div class="stat-value">
+                <span id="pwr">0.0</span>
+                <span class="stat-unit">W</span>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ============================================================
+         RELAY GRID — 32 channel toggle buttons
+    ============================================================ -->
+    <div class="section-header">
+        <span class="section-title">Channel Control</span>
+        <div class="quick-btns">
+            <!-- Quick-control: turn all channels ON at once -->
+            <button class="quick-btn" onclick="setAll(true)">ALL ON</button>
+            <!-- Quick-control: turn all channels OFF at once -->
+            <button class="quick-btn" onclick="setAll(false)">ALL OFF</button>
+        </div>
+    </div>
+
+    <!-- Buttons are generated dynamically by app.js -->
+    <div class="grid" id="button-grid"></div>
+
+
+    <!-- ============================================================
+         FOOTER — device ID + active channel count
+    ============================================================ -->
+    <footer>
+        <span class="footer-info">DEVICE · <span id="dev-id">—</span></span>
+        <span id="active-count">0 / 32 ON</span>
+    </footer>
+
+</div><!-- /container -->
+
+
+<!-- ============================================================
+     SCRIPTS
+     MQTT library must load BEFORE app.js so the mqtt object exists
+     when app.js tries to call mqtt.connect()
+============================================================ -->
+<!-- MQTT over WebSocket — must come first -->
+<script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+
+<!-- Our control logic — all JS lives in here -->
+<script src="app.js"></script>
+
+</body>
+</html>
